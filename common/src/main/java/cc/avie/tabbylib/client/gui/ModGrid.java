@@ -64,11 +64,11 @@ public class ModGrid extends ContainerObjectSelectionList<ModGrid.Row> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			int x = this.getContentX();
 			for (ModPanel panel : this.panels) {
 				panel.setPosition(x, this.getY());
-				panel.extractRenderState(graphics, mouseX, mouseY, a);
+				panel.extractRenderState(graphics);
 				x += ModPanel.WIDTH + GAP;
 			}
 		}

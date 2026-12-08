@@ -24,10 +24,10 @@ public class ColorSwatch extends AbstractButton {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		int x = this.getX();
 		int y = this.getY();
-		int outline = !this.active ? 0xFF555555 : this.isHoveredOrFocused() ? 0xFFFFFFFF : 0xFFA0A0A0;
+		int outline = !this.active ? 0xFF555555 : this.isHighlighted() ? 0xFFFFFFFF : 0xFFA0A0A0;
 		graphics.fill(x, y, x + this.width, y + this.height, outline);
 		drawColor(graphics, x + 1, y + 1, x + this.width - 1, y + this.height - 1, this.color.getAsInt());
 	}

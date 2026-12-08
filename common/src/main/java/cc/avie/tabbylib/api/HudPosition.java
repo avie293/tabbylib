@@ -1,7 +1,5 @@
 package cc.avie.tabbylib.api;
 
-import net.minecraft.util.Mth;
-
 /** Screen position of a HUD element that survives window resizes and GUI scale changes. */
 public record HudPosition(int anchorX, int anchorY, int offsetX, int offsetY) {
 	public static final int START = 0;
@@ -9,8 +7,8 @@ public record HudPosition(int anchorX, int anchorY, int offsetX, int offsetY) {
 	public static final int END = 2;
 
 	public HudPosition {
-		anchorX = Mth.clamp(anchorX, START, END);
-		anchorY = Mth.clamp(anchorY, START, END);
+		anchorX = Math.clamp(anchorX, START, END);
+		anchorY = Math.clamp(anchorY, START, END);
 	}
 
 	/** Same as the constructor. */
@@ -32,8 +30,8 @@ public record HudPosition(int anchorX, int anchorY, int offsetX, int offsetY) {
 	public static HudPosition fromAbsolute(int x, int y, int screenWidth, int screenHeight, int elementWidth, int elementHeight) {
 		int maxX = Math.max(0, screenWidth - elementWidth);
 		int maxY = Math.max(0, screenHeight - elementHeight);
-		x = Mth.clamp(x, 0, maxX);
-		y = Mth.clamp(y, 0, maxY);
+		x = Math.clamp(x, 0, maxX);
+		y = Math.clamp(y, 0, maxY);
 		int anchorX = closestAnchor(x, maxX);
 		int anchorY = closestAnchor(y, maxY);
 		return new HudPosition(anchorX, anchorY, x - anchorCoordinate(anchorX, maxX), y - anchorCoordinate(anchorY, maxY));
@@ -41,7 +39,7 @@ public record HudPosition(int anchorX, int anchorY, int offsetX, int offsetY) {
 
 	private static int resolve(int anchor, int offset, int screenSize, int elementSize) {
 		int max = Math.max(0, screenSize - elementSize);
-		return Mth.clamp(anchorCoordinate(anchor, max) + offset, 0, max);
+		return Math.clamp(anchorCoordinate(anchor, max) + offset, 0, max);
 	}
 
 	private static int anchorCoordinate(int anchor, int max) {

@@ -5,7 +5,8 @@ import cc.avie.tabbylib.api.TabbyConfig;
 import cc.avie.tabbylib.platform.Platform;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
@@ -30,17 +31,18 @@ public final class ModIcons {
 
 	private static Optional<Identifier> load(String id) {
 		try {
-			NativeImage image;
 			try (InputStream input = Platform.get().openModIcon(id)) {
 				if (input == null) {
 					return Optional.empty();
 				}
-				image = NativeImage.read(input);
+				String safeId = id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_.-]", "_");
+				Identifier texture = TabbyLib.id("mod_icon/" + safeId);
+				try (NativeImage image = NativeImage.read(input)) {
+					TextureResources resources = TextureResources.from2dImage(() -> "TabbyLib icon " + safeId, image);
+					Minecraft.getInstance().getTextureManager().registerProvider(texture, new ExternalTextureProvider(resources));
+				}
+				return Optional.of(texture);
 			}
-			String safeId = id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_.-]", "_");
-			Identifier texture = TabbyLib.id("mod_icon/" + safeId);
-			Minecraft.getInstance().getTextureManager().register(texture, new DynamicTexture(() -> "TabbyLib icon " + safeId, image));
-			return Optional.of(texture);
 		} catch (Exception e) {
 			TabbyLib.LOGGER.warn("Could not load the icon of {}", id, e);
 			return Optional.empty();

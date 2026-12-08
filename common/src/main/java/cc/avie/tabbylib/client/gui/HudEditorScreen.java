@@ -203,16 +203,16 @@ public class HudEditorScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		if (this.minecraft.level != null) {
 			graphics.fill(0, 0, this.width, this.height, 0x30000000);
 		} else {
-			super.extractBackground(graphics, mouseX, mouseY, a);
+			super.extractBackground(graphics);
 		}
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		if (TabbyLibConfig.SHOW_GRID.get() && TabbyLibConfig.SNAP_GRID.get()) {
 			int grid = TabbyLibConfig.GRID_SIZE.get();
 			for (int x = grid; x < this.width; x += grid) {
@@ -238,7 +238,7 @@ public class HudEditorScreen extends Screen {
 		}
 
 		this.preview.render(graphics, x, y);
-		boolean hovered = this.dragging || this.isOverElement(mouseX, mouseY);
+		boolean hovered = this.dragging || this.isOverElement(graphics.mouseX(), graphics.mouseY());
 		graphics.outline(x - 1, y - 1, w + 2, h + 2, hovered ? 0xFFFFFFFF : TabbyLibConfig.accentColor());
 
 		int hintWidth = Math.max(this.font.width(this.title), this.font.width(Component.translatable("tabbylib.hud.hint"))) + 16;
@@ -247,6 +247,6 @@ public class HudEditorScreen extends Screen {
 		graphics.centeredText(this.font, Component.translatable("tabbylib.hud.hint"), this.width / 2, 22, 0xFFAAAAAA);
 		graphics.centeredText(this.font, Component.literal(this.option.formatValue(this.option.getPending())), this.width / 2, this.height - 40, 0xFF808080);
 
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 }

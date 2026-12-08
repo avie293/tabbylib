@@ -2,7 +2,6 @@ package cc.avie.tabbylib.client.gui.widget;
 
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.function.DoubleConsumer;
 import java.util.function.DoubleFunction;
@@ -29,11 +28,11 @@ public class ValueSlider extends AbstractSliderButton {
 		if (this.step > 0) {
 			raw = this.min + Math.round((raw - this.min) / this.step) * this.step;
 		}
-		return Mth.clamp(raw, this.min, this.max);
+		return Math.clamp(raw, this.min, this.max);
 	}
 
 	public void setActualValue(double actual) {
-		this.value = this.max > this.min ? Mth.clamp((actual - this.min) / (this.max - this.min), 0, 1) : 0;
+		this.value = this.max > this.min ? Math.clamp((actual - this.min) / (this.max - this.min), 0, 1) : 0;
 		this.updateMessage();
 	}
 

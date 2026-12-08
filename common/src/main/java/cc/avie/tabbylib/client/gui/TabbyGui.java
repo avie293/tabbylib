@@ -3,7 +3,7 @@ package cc.avie.tabbylib.client.gui;
 import cc.avie.tabbylib.TabbyLib;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -18,11 +18,11 @@ public final class TabbyGui {
 	}
 
 	public static void panel(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PANEL, x, y, width, height);
+		graphics.blitSprite(GuiPipeline.TEXTURED, PANEL, x, y, width, height);
 	}
 
 	public static void configBackground(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CONFIG_BACKGROUND, x, y, width, height);
+		graphics.blitSprite(GuiPipeline.TEXTURED, CONFIG_BACKGROUND, x, y, width, height);
 	}
 
 	public static String version(String version) {
@@ -33,7 +33,7 @@ public final class TabbyGui {
 	}
 
 	public static void image(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int size, int tint) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, 1, 1, 1, 1, tint);
+		graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, 1, 1, 1, 1, tint);
 	}
 
 	public static FormattedCharSequence clip(Font font, Component text, int width) {

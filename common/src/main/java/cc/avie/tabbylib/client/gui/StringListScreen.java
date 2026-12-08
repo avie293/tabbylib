@@ -11,7 +11,6 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +35,7 @@ public class StringListScreen extends Screen {
 
 	@Override
 	protected void init() {
-		this.panelWidth = Mth.clamp(this.width - 40, 200, 340);
+		this.panelWidth = Math.clamp(this.width - 40, 200, 340);
 		this.panelHeight = this.height - 40;
 		this.panelX = (this.width - this.panelWidth) / 2;
 		this.panelY = 20;
@@ -73,12 +72,12 @@ public class StringListScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		TabbyGui.panel(graphics, this.panelX, this.panelY, this.panelWidth, this.panelHeight);
 		graphics.text(this.font, TabbyGui.clip(this.font, this.title, this.panelWidth - 20), this.panelX + 10, this.panelY + 8, 0xFFFFFFFF, true);
 		String count = this.values.size() + " / " + this.option.getMaxEntries();
 		graphics.text(this.font, count, this.panelX + this.panelWidth - 10 - this.font.width(count), this.panelY + 8, 0xFF808080, false);
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 
 	private class EntryList extends ContainerObjectSelectionList<EntryList.Row> {
@@ -147,7 +146,7 @@ public class StringListScreen extends Screen {
 			}
 
 			@Override
-			public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+			public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 				int x = this.getContentX();
 				int y = this.getY() + 2;
 				int right = this.getContentRight();
@@ -155,10 +154,10 @@ public class StringListScreen extends Screen {
 				this.down.setPosition(right - 38, y);
 				this.up.setPosition(right - 56, y);
 				this.box.setRectangle(right - 60 - x - 2, 18, x + 1, y + 1);
-				this.box.extractRenderState(graphics, mouseX, mouseY, a);
-				this.up.extractRenderState(graphics, mouseX, mouseY, a);
-				this.down.extractRenderState(graphics, mouseX, mouseY, a);
-				this.remove.extractRenderState(graphics, mouseX, mouseY, a);
+				this.box.extractRenderState(graphics);
+				this.up.extractRenderState(graphics);
+				this.down.extractRenderState(graphics);
+				this.remove.extractRenderState(graphics);
 			}
 
 			@Override

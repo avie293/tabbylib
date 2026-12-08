@@ -21,6 +21,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -145,7 +146,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			Font font = OptionList.this.minecraft.font;
 			int left = this.getContentX() + (this.indented ? INDENT : 0);
 			int right = this.getContentRight();
@@ -178,9 +179,11 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
 			graphics.text(font, clipped, left + 2, top + (height - 8) / 2, color, true);
 
 			for (AbstractWidget widget : this.widgets) {
-				widget.extractRenderState(graphics, mouseX, mouseY, a);
+				widget.extractRenderState(graphics);
 			}
 
+			int mouseX = graphics.mouseX();
+			int mouseY = graphics.mouseY();
 			boolean overLabel = mouseX >= left && mouseX < controlX - 4 && mouseY >= this.getY() && mouseY < this.getY() + this.getHeight();
 			if (overLabel) {
 				List<FormattedCharSequence> lines = this.tooltip;
@@ -229,7 +232,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			Font font = OptionList.this.minecraft.font;
 			int x = this.getContentX();
 			int y = this.getY();
@@ -239,7 +242,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
 				.append(this.section.getName().copy().withStyle(ChatFormatting.BOLD));
 			graphics.text(font, text, x + 2, y + 6, hovered ? 0xFFFFFFFF : 0xFFE0E0E0, true);
 			if (hovered && this.section.getDescription() != null) {
-				graphics.setTooltipForNextFrame(font, font.split(this.section.getDescription(), 220), mouseX, mouseY);
+				graphics.setTooltipForNextFrame(font, font.split(this.section.getDescription(), 220), graphics.mouseX(), graphics.mouseY());
 			}
 		}
 
@@ -280,7 +283,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			Font font = OptionList.this.minecraft.font;
 			int left = this.getContentX() + (this.indented ? INDENT : 0);
 			int right = this.getContentRight();
@@ -289,7 +292,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
 			int buttonX = right - buttonWidth;
 			this.button.setRectangle(buttonWidth, 20, buttonX, top);
 			graphics.text(font, TabbyGui.clip(font, this.action.name(), buttonX - left - 6), left + 2, top + 6, 0xFFFFFFFF, true);
-			this.button.extractRenderState(graphics, mouseX, mouseY, a);
+			this.button.extractRenderState(graphics);
 		}
 
 		@Override
@@ -311,7 +314,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			graphics.text(OptionList.this.minecraft.font, this.text, this.getContentX() + 2, this.getY() + 5, TabbyLibConfig.accentColor(), true);
 		}
 
@@ -336,7 +339,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			Font font = OptionList.this.minecraft.font;
 			int x = this.getContentX() + 2 + (this.indented ? INDENT : 0);
 			int y = this.getY() + 2;
@@ -363,7 +366,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
 
 	private record TextNarratable(Component text) implements NarratableEntry {
 		@Override
-		public NarrationPriority narrationPriority() {
+		public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
 			return NarrationPriority.HOVERED;
 		}
 

@@ -84,9 +84,9 @@ public class ModsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		graphics.centeredText(this.font, this.title, this.width / 2, 10, 0xFFFFFFFF);
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 		if (this.grid != null && this.grid.isEmpty()) {
 			Component empty = Component.translatable(this.configs.isEmpty() ? "tabbylib.no_mods" : "tabbylib.search.no_mods");
 			graphics.centeredText(this.font, empty, this.width / 2, GRID_TOP + 20, 0xFFA0A0A0);
