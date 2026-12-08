@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+|         | Fabric | NeoForge |
+|---------|--------|----------|
+| 26.4    | Yes    | Yes      |
+
+### Changed
+- Updated to Minecraft 26.4
+
 ## 2.0.1 - 2026-11-02
 
 |         | Fabric | NeoForge |
