@@ -217,10 +217,10 @@ public class ColorPickerScreen extends Screen {
 
 	private void updateDrag(double mx, double my) {
 		this.touched = true;
-		float relY = Mth.clamp((float) (my - this.squareY()) / (SQUARE - 1), 0, 1);
+		float relY = Math.clamp((float) (my - this.squareY()) / (SQUARE - 1), 0, 1);
 		switch (this.drag) {
 			case SQUARE -> {
-				this.saturation = Mth.clamp((float) (mx - this.squareX()) / (SQUARE - 1), 0, 1);
+				this.saturation = Math.clamp((float) (mx - this.squareX()) / (SQUARE - 1), 0, 1);
 				this.brightness = 1 - relY;
 			}
 			case HUE -> this.hue = Math.min(relY, 0.9999f);
@@ -251,16 +251,14 @@ public class ColorPickerScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		this.parent.extractBackground(graphics, mouseX, mouseY, a);
-		graphics.nextStratum();
-		this.parent.extractRenderState(graphics, -1, -1, a);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		extractBackgroundScreen(graphics, this.parent);
 		graphics.nextStratum();
 		this.extractTransparentBackground(graphics);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		TabbyGui.panel(graphics, this.panelX, this.panelY, this.panelWidth, this.panelHeight);
 		graphics.text(this.font, TabbyGui.clip(this.font, this.title, this.panelWidth - 20), this.panelX + 10, this.panelY + 9, 0xFFFFFFFF, true);
 
@@ -306,6 +304,8 @@ public class ColorPickerScreen extends Screen {
 		ColorSwatch.drawColor(graphics, px + 1, sy + 12, px + previewWidth, sy + 36, this.currentColor());
 		ColorSwatch.drawColor(graphics, px + previewWidth, sy + 12, px + previewWidth * 2 - 1, sy + 36, this.initialColor);
 
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		for (int i = 0; i < PRESETS.length; i++) {
 			int x = this.presetX(i);
 			int y = this.presetY(i);
@@ -314,6 +314,6 @@ public class ColorPickerScreen extends Screen {
 			graphics.fill(x, y, x + PRESET, y + PRESET, PRESETS[i]);
 		}
 
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 }

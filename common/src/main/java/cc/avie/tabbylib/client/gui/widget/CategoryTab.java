@@ -28,10 +28,10 @@ public class CategoryTab extends AbstractButton {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		Font font = Minecraft.getInstance().font;
 		boolean isSelected = this.selected.getAsBoolean();
-		boolean highlighted = this.isHoveredOrFocused();
+		boolean highlighted = this.isHighlighted();
 		int x = this.getX();
 		int y = this.getY();
 

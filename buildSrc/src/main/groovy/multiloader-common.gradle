@@ -80,7 +80,7 @@ publishing {
 	repositories {
 		maven {
 			name = 'website'
-			url = rootProject.file('../../003_web_projects/001_AVIE_CC/public/maven').toURI()
+			url = rootProject.file('../../002_web/avie.cc/public/maven').toURI()
 		}
 	}
 }

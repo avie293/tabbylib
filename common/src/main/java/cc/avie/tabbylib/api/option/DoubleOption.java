@@ -3,7 +3,6 @@ package cc.avie.tabbylib.api.option;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
@@ -79,9 +78,9 @@ public class DoubleOption extends Option<Double, DoubleOption> {
 		if (value.isNaN()) {
 			return this.getDefault();
 		}
-		double clamped = Mth.clamp(value, this.min, this.max);
+		double clamped = Math.clamp(value, this.min, this.max);
 		if (this.step > 0) {
-			clamped = Mth.clamp(this.min + Math.round((clamped - this.min) / this.step) * this.step, this.min, this.max);
+			clamped = Math.clamp(this.min + Math.round((clamped - this.min) / this.step) * this.step, this.min, this.max);
 			clamped = Math.round(clamped * 1_000_000d) / 1_000_000d;
 		}
 		return clamped;

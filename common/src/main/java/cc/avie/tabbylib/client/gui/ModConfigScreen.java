@@ -316,7 +316,7 @@ public class ModConfigScreen extends Screen implements OptionHost {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		TabbyGui.configBackground(graphics, this.left, this.panelTop, this.contentWidth, this.panelBottom - this.panelTop);
 
 		int logoY = 6;
@@ -333,6 +333,6 @@ public class ModConfigScreen extends Screen implements OptionHost {
 		Component subtitle = showStatus ? this.statusMessage : Component.literal(TabbyGui.version(this.config.getVersion()));
 		graphics.text(this.font, TabbyGui.clip(this.font, subtitle, textWidth), textX, logoY + 14, showStatus ? 0xFFFFFFFF : 0xFF808080, false);
 
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 }

@@ -3,7 +3,6 @@ package cc.avie.tabbylib.api.option;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Function;
@@ -67,9 +66,9 @@ public class IntOption extends Option<Integer, IntOption> {
 
 	@Override
 	protected Integer validate(Integer value) {
-		int clamped = Mth.clamp(value, this.min, this.max);
+		int clamped = Math.clamp(value, this.min, this.max);
 		if (this.step > 1) {
-			clamped = Mth.clamp(this.min + Math.round((clamped - this.min) / (float) this.step) * this.step, this.min, this.max);
+			clamped = Math.clamp(this.min + Math.round((clamped - this.min) / (float) this.step) * this.step, this.min, this.max);
 		}
 		return clamped;
 	}

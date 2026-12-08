@@ -5,7 +5,7 @@ import cc.avie.tabbylib.api.TabbyLibApi;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -30,7 +30,7 @@ public class TabbyLib {
 				return 1;
 			})
 			.then(RequiredArgumentBuilder.<S, String>argument("mod", StringArgumentType.word())
-				.suggests((context, builder) -> SharedSuggestionProvider.suggest(
+				.suggests((context, builder) -> SuggestionContext.suggest(
 					TabbyLibApi.getConfigs().stream().map(TabbyConfig::getModId), builder))
 				.executes(context -> {
 					String modId = StringArgumentType.getString(context, "mod");

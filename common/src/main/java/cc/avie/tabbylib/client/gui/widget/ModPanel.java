@@ -7,11 +7,11 @@ import cc.avie.tabbylib.client.gui.TabbyGui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -55,9 +55,9 @@ public class ModPanel extends AbstractButton {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		Font font = Minecraft.getInstance().font;
-		boolean highlighted = this.isHoveredOrFocused();
+		boolean highlighted = this.isHighlighted();
 		int x = this.getX();
 		int y = this.getY();
 		TabbyGui.panel(graphics, x, y, this.width, this.height);
@@ -76,7 +76,7 @@ public class ModPanel extends AbstractButton {
 		}
 		if (highlighted) {
 			int size = TabbyGui.SETTINGS_OVERLAY_SIZE;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TabbyGui.SETTINGS_OVERLAY,
+			graphics.blitSprite(GuiPipeline.TEXTURED, TabbyGui.SETTINGS_OVERLAY,
 				logoX + (LOGO_SIZE - size) / 2, logoY + (LOGO_SIZE - size) / 2, size, size);
 		}
 
