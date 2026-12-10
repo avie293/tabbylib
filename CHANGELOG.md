@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 3.0.1 - 2026-12-10
+
+|         | Fabric | NeoForge |
+|---------|--------|----------|
+| 26.4    | Yes    | Yes      |
+
+### Fixed
+- Fixed a crash on NeoForge when joining a world, caused by the suggestions of the `/tabbylib` command
+
 ## 3.0.0 - 2026-12-08
 
 |         | Fabric | NeoForge |
